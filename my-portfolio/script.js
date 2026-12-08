@@ -2,7 +2,8 @@ const roles = [
     "Full Stack Java Developer",
     "Web Developer",
     "Problem Solver",
-    "Java Learner"
+    "Spring Boot & React Developer",
+    "Certified Ethical Hacker (CEH v13)"
 ];
 
 let roleIndex = 0;
@@ -73,6 +74,39 @@ sections.forEach((section) => {
 });
 
 const navLinks = document.querySelectorAll("nav ul li a");
+const menuToggle = document.querySelector(".menu-toggle");
+const navList = document.querySelector(".nav-links");
+
+function setMenu(open) {
+    navList.classList.toggle("open", open);
+    menuToggle.setAttribute("aria-expanded", open);
+    menuToggle.innerHTML = open
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+}
+
+menuToggle.addEventListener("click", () => {
+    setMenu(!navList.classList.contains("open"));
+});
+
+// Scroll to the section and reveal it straight away, then close the mobile menu
+navLinks.forEach((link) => {
+    link.addEventListener("click", (e) => {
+        const href = link.getAttribute("href");
+        if (!href.startsWith("#")) {
+            // External file (e.g. the resume PDF): let the browser open it
+            setMenu(false);
+            return;
+        }
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        target.classList.add("show");
+        target.scrollIntoView({ behavior: "smooth" });
+        history.replaceState(null, "", link.getAttribute("href"));
+        setMenu(false);
+    });
+});
 
 window.addEventListener("scroll", () => {
     let current = "";
