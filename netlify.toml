@@ -1,0 +1,8 @@
+# Netlify must build the React app before publishing it.
+[build]
+  base = "my-portfolio"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
